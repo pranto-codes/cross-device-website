@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+
+- All saved data goes through `src/lib/platform/store.ts`, and business rules are pure functions in `src/lib/platform/logic.ts`. Why: the owner's data must live in an external Express and MongoDB server, so only the store changes when it is connected.
+- Do not add Lovable Cloud for app data unless the owner changes that decision. Why: their assessment requires Express and MongoDB.
+- Store example images as keys (`cover:pump`), never built file addresses. Why: built names change with each release.

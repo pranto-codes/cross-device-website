@@ -10,33 +10,259 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as CampaignsIndexRouteImport } from './routes/campaigns.index'
+import { Route as CampaignsCampaignIdRouteImport } from './routes/campaigns.$campaignId'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardAddCampaignRouteImport } from './routes/dashboard.add-campaign'
+import { Route as DashboardContributionsRouteImport } from './routes/dashboard.contributions'
+import { Route as DashboardExploreRouteImport } from './routes/dashboard.explore'
+import { Route as DashboardManageCampaignsRouteImport } from './routes/dashboard.manage-campaigns'
+import { Route as DashboardMyCampaignsRouteImport } from './routes/dashboard.my-campaigns'
+import { Route as DashboardPaymentsRouteImport } from './routes/dashboard.payments'
+import { Route as DashboardPurchaseRouteImport } from './routes/dashboard.purchase'
+import { Route as DashboardReportsRouteImport } from './routes/dashboard.reports'
+import { Route as DashboardUsersRouteImport } from './routes/dashboard.users'
+import { Route as DashboardWithdrawalRequestsRouteImport } from './routes/dashboard.withdrawal-requests'
+import { Route as DashboardWithdrawalsRouteImport } from './routes/dashboard.withdrawals'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignsIndexRoute = CampaignsIndexRouteImport.update({
+  id: '/campaigns/',
+  path: '/campaigns/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignsCampaignIdRoute = CampaignsCampaignIdRouteImport.update({
+  id: '/campaigns/$campaignId',
+  path: '/campaigns/$campaignId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAddCampaignRoute = DashboardAddCampaignRouteImport.update({
+  id: '/add-campaign',
+  path: '/add-campaign',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardContributionsRoute = DashboardContributionsRouteImport.update({
+  id: '/contributions',
+  path: '/contributions',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardExploreRoute = DashboardExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardManageCampaignsRoute =
+  DashboardManageCampaignsRouteImport.update({
+    id: '/manage-campaigns',
+    path: '/manage-campaigns',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardMyCampaignsRoute = DashboardMyCampaignsRouteImport.update({
+  id: '/my-campaigns',
+  path: '/my-campaigns',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPaymentsRoute = DashboardPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPurchaseRoute = DashboardPurchaseRouteImport.update({
+  id: '/purchase',
+  path: '/purchase',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardReportsRoute = DashboardReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardUsersRoute = DashboardUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWithdrawalRequestsRoute =
+  DashboardWithdrawalRequestsRouteImport.update({
+    id: '/withdrawal-requests',
+    path: '/withdrawal-requests',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardWithdrawalsRoute = DashboardWithdrawalsRouteImport.update({
+  id: '/withdrawals',
+  path: '/withdrawals',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/campaigns/$campaignId': typeof CampaignsCampaignIdRoute
+  '/dashboard/add-campaign': typeof DashboardAddCampaignRoute
+  '/dashboard/contributions': typeof DashboardContributionsRoute
+  '/dashboard/explore': typeof DashboardExploreRoute
+  '/dashboard/manage-campaigns': typeof DashboardManageCampaignsRoute
+  '/dashboard/my-campaigns': typeof DashboardMyCampaignsRoute
+  '/dashboard/payments': typeof DashboardPaymentsRoute
+  '/dashboard/purchase': typeof DashboardPurchaseRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/users': typeof DashboardUsersRoute
+  '/dashboard/withdrawal-requests': typeof DashboardWithdrawalRequestsRoute
+  '/dashboard/withdrawals': typeof DashboardWithdrawalsRoute
+  '/campaigns/': typeof CampaignsIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/campaigns/$campaignId': typeof CampaignsCampaignIdRoute
+  '/dashboard/add-campaign': typeof DashboardAddCampaignRoute
+  '/dashboard/contributions': typeof DashboardContributionsRoute
+  '/dashboard/explore': typeof DashboardExploreRoute
+  '/dashboard/manage-campaigns': typeof DashboardManageCampaignsRoute
+  '/dashboard/my-campaigns': typeof DashboardMyCampaignsRoute
+  '/dashboard/payments': typeof DashboardPaymentsRoute
+  '/dashboard/purchase': typeof DashboardPurchaseRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/users': typeof DashboardUsersRoute
+  '/dashboard/withdrawal-requests': typeof DashboardWithdrawalRequestsRoute
+  '/dashboard/withdrawals': typeof DashboardWithdrawalsRoute
+  '/campaigns': typeof CampaignsIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/campaigns/$campaignId': typeof CampaignsCampaignIdRoute
+  '/dashboard/add-campaign': typeof DashboardAddCampaignRoute
+  '/dashboard/contributions': typeof DashboardContributionsRoute
+  '/dashboard/explore': typeof DashboardExploreRoute
+  '/dashboard/manage-campaigns': typeof DashboardManageCampaignsRoute
+  '/dashboard/my-campaigns': typeof DashboardMyCampaignsRoute
+  '/dashboard/payments': typeof DashboardPaymentsRoute
+  '/dashboard/purchase': typeof DashboardPurchaseRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/users': typeof DashboardUsersRoute
+  '/dashboard/withdrawal-requests': typeof DashboardWithdrawalRequestsRoute
+  '/dashboard/withdrawals': typeof DashboardWithdrawalsRoute
+  '/campaigns/': typeof CampaignsIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/login'
+    | '/register'
+    | '/campaigns/$campaignId'
+    | '/dashboard/add-campaign'
+    | '/dashboard/contributions'
+    | '/dashboard/explore'
+    | '/dashboard/manage-campaigns'
+    | '/dashboard/my-campaigns'
+    | '/dashboard/payments'
+    | '/dashboard/purchase'
+    | '/dashboard/reports'
+    | '/dashboard/users'
+    | '/dashboard/withdrawal-requests'
+    | '/dashboard/withdrawals'
+    | '/campaigns/'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/login'
+    | '/register'
+    | '/campaigns/$campaignId'
+    | '/dashboard/add-campaign'
+    | '/dashboard/contributions'
+    | '/dashboard/explore'
+    | '/dashboard/manage-campaigns'
+    | '/dashboard/my-campaigns'
+    | '/dashboard/payments'
+    | '/dashboard/purchase'
+    | '/dashboard/reports'
+    | '/dashboard/users'
+    | '/dashboard/withdrawal-requests'
+    | '/dashboard/withdrawals'
+    | '/campaigns'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/login'
+    | '/register'
+    | '/campaigns/$campaignId'
+    | '/dashboard/add-campaign'
+    | '/dashboard/contributions'
+    | '/dashboard/explore'
+    | '/dashboard/manage-campaigns'
+    | '/dashboard/my-campaigns'
+    | '/dashboard/payments'
+    | '/dashboard/purchase'
+    | '/dashboard/reports'
+    | '/dashboard/users'
+    | '/dashboard/withdrawal-requests'
+    | '/dashboard/withdrawals'
+    | '/campaigns/'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  CampaignsCampaignIdRoute: typeof CampaignsCampaignIdRoute
+  CampaignsIndexRoute: typeof CampaignsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +274,177 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaigns/': {
+      id: '/campaigns/'
+      path: '/campaigns'
+      fullPath: '/campaigns/'
+      preLoaderRoute: typeof CampaignsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaigns/$campaignId': {
+      id: '/campaigns/$campaignId'
+      path: '/campaigns/$campaignId'
+      fullPath: '/campaigns/$campaignId'
+      preLoaderRoute: typeof CampaignsCampaignIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/add-campaign': {
+      id: '/dashboard/add-campaign'
+      path: '/add-campaign'
+      fullPath: '/dashboard/add-campaign'
+      preLoaderRoute: typeof DashboardAddCampaignRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/contributions': {
+      id: '/dashboard/contributions'
+      path: '/contributions'
+      fullPath: '/dashboard/contributions'
+      preLoaderRoute: typeof DashboardContributionsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/explore': {
+      id: '/dashboard/explore'
+      path: '/explore'
+      fullPath: '/dashboard/explore'
+      preLoaderRoute: typeof DashboardExploreRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/manage-campaigns': {
+      id: '/dashboard/manage-campaigns'
+      path: '/manage-campaigns'
+      fullPath: '/dashboard/manage-campaigns'
+      preLoaderRoute: typeof DashboardManageCampaignsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/my-campaigns': {
+      id: '/dashboard/my-campaigns'
+      path: '/my-campaigns'
+      fullPath: '/dashboard/my-campaigns'
+      preLoaderRoute: typeof DashboardMyCampaignsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/payments': {
+      id: '/dashboard/payments'
+      path: '/payments'
+      fullPath: '/dashboard/payments'
+      preLoaderRoute: typeof DashboardPaymentsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/purchase': {
+      id: '/dashboard/purchase'
+      path: '/purchase'
+      fullPath: '/dashboard/purchase'
+      preLoaderRoute: typeof DashboardPurchaseRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/reports': {
+      id: '/dashboard/reports'
+      path: '/reports'
+      fullPath: '/dashboard/reports'
+      preLoaderRoute: typeof DashboardReportsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/users': {
+      id: '/dashboard/users'
+      path: '/users'
+      fullPath: '/dashboard/users'
+      preLoaderRoute: typeof DashboardUsersRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/withdrawal-requests': {
+      id: '/dashboard/withdrawal-requests'
+      path: '/withdrawal-requests'
+      fullPath: '/dashboard/withdrawal-requests'
+      preLoaderRoute: typeof DashboardWithdrawalRequestsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/withdrawals': {
+      id: '/dashboard/withdrawals'
+      path: '/withdrawals'
+      fullPath: '/dashboard/withdrawals'
+      preLoaderRoute: typeof DashboardWithdrawalsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardAddCampaignRoute: typeof DashboardAddCampaignRoute
+  DashboardContributionsRoute: typeof DashboardContributionsRoute
+  DashboardExploreRoute: typeof DashboardExploreRoute
+  DashboardManageCampaignsRoute: typeof DashboardManageCampaignsRoute
+  DashboardMyCampaignsRoute: typeof DashboardMyCampaignsRoute
+  DashboardPaymentsRoute: typeof DashboardPaymentsRoute
+  DashboardPurchaseRoute: typeof DashboardPurchaseRoute
+  DashboardReportsRoute: typeof DashboardReportsRoute
+  DashboardUsersRoute: typeof DashboardUsersRoute
+  DashboardWithdrawalRequestsRoute: typeof DashboardWithdrawalRequestsRoute
+  DashboardWithdrawalsRoute: typeof DashboardWithdrawalsRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAddCampaignRoute: DashboardAddCampaignRoute,
+  DashboardContributionsRoute: DashboardContributionsRoute,
+  DashboardExploreRoute: DashboardExploreRoute,
+  DashboardManageCampaignsRoute: DashboardManageCampaignsRoute,
+  DashboardMyCampaignsRoute: DashboardMyCampaignsRoute,
+  DashboardPaymentsRoute: DashboardPaymentsRoute,
+  DashboardPurchaseRoute: DashboardPurchaseRoute,
+  DashboardReportsRoute: DashboardReportsRoute,
+  DashboardUsersRoute: DashboardUsersRoute,
+  DashboardWithdrawalRequestsRoute: DashboardWithdrawalRequestsRoute,
+  DashboardWithdrawalsRoute: DashboardWithdrawalsRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  CampaignsCampaignIdRoute: CampaignsCampaignIdRoute,
+  CampaignsIndexRoute: CampaignsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
