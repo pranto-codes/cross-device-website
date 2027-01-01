@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import boat from "@/assets/boat.webp";
-import boatVideo from "@/assets/river-library.mp4.asset.json";
+import boatVideo from "@/assets/river-library.mp4";
 import face1 from "@/assets/face-1.webp";
 import face2 from "@/assets/face-2.webp";
 import face3 from "@/assets/face-3.webp";
@@ -80,7 +80,7 @@ function Hero() {
           onPause={() => setPlaying(false)}
           className="size-full object-cover object-right"
         >
-          <source src={boatVideo.url} type="video/mp4" />
+          <source src={boatVideo} type="video/mp4" />
         </video>
         <button
           type="button"

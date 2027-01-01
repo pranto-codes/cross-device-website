@@ -33,4 +33,5 @@ use the editor.
 
 - All saved data goes through `src/lib/platform/store.ts`, and business rules are pure functions in `src/lib/platform/logic.ts`. Why: the owner's data must live in an external Express and MongoDB server, so only the store changes when it is connected.
 - Do not add Lovable Cloud for app data unless the owner changes that decision. Why: their assessment requires Express and MongoDB.
+- Bundle media the site shows from `src/assets`; never use `/__l5e/` asset addresses. Why: the owner also hosts on Vercel, where those addresses do not exist.
 - Store example images as keys (`cover:pump`), never built file addresses. Why: built names change with each release.
